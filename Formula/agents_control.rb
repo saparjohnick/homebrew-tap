@@ -3,8 +3,8 @@
 class AgentsControl < Formula
   desc "Control iTerm2/tmux terminals and AI coding agents from Telegram"
   homepage "https://github.com/saparjohnick/agents_control"
-  url "https://rubygems.org/downloads/agents_control-0.6.0.gem"
-  sha256 "fe6d0bb5c95f0d3dc98f602da3cdf226c0f128926d4bcdd08e1fcce9210234b2"
+  url "https://rubygems.org/downloads/agents_control-0.6.1.gem"
+  sha256 "5a0c3739019bf998becba21250081acd252be6093fdd236b4536289e85b69e70"
   license "Apache-2.0"
 
   depends_on "ruby"
