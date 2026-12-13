@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+class AgentsControl < Formula
+  desc "Control iTerm2/tmux terminals and AI coding agents from Telegram"
+  homepage "https://github.com/saparjohnick/agents_control"
+  url "https://rubygems.org/downloads/agents_control-0.6.0.gem"
+  sha256 "fe6d0bb5c95f0d3dc98f602da3cdf226c0f128926d4bcdd08e1fcce9210234b2"
+  license "Apache-2.0"
+
+  depends_on "ruby"
+  on_linux do
+    depends_on "libsecret"
+  end
+
+  def install
+    ENV["GEM_HOME"] = libexec
+    ENV["GEM_PATH"] = libexec
+
+    system Formula["ruby"].opt_bin/"gem", "install", cached_download,
+           "--no-document", "--install-dir", libexec
+
+    (bin/"agents_control").write_env_script(
+      libexec/"bin/agents_control",
+      GEM_HOME: libexec,
+      GEM_PATH: libexec,
+      PATH: "#{Formula["ruby"].opt_bin}:$PATH"
+    )
+  end
+
+  def caveats
+    <<~EOS
+      Run interactive setup in your terminal to link your Telegram bot:
+        agents_control setup
+
+      Verify your environment and hook wiring:
+        agents_control doctor
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/agents_control version")
+  end
+end
